@@ -28,3 +28,5 @@ La siguiente tabla detalla la organización de los directorios, las fechas de en
 | Taller Struct y Constructores | [Taller Struct y Constructores](TallerStructs) | 27/10/2026 |
 | Evaluación Formativa P2 | [Evaluación Formativa P2](EvalFor2) | 05/11/2026 |
 | Taller Interface Go | [Taller Interface Go](TallerInterfaceGo) | 26/11/2026 |
+| Servidor Sencillo | [Servidor Sencillo](Servidor) | 03/12/2026 |
+| Taller Gorutines | [Taller Gorutines](TallerGorutines) | 03/12/2026 |
