@@ -1,9 +1,12 @@
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 func calcularMax(nums []int, ch chan<- int) {
-	max := nums[1]
+	max := nums[0]
 	for _, num := range nums {
 		if num > max {
 			max = num
@@ -30,15 +33,49 @@ func contarPares(nums []int, ch chan<- int) {
 	ch <- pares
 }
 
+func validarEntrada(valor int, errScan error) error {
+	if errScan != nil {
+		return errors.New("El valor ingresado no es valido, ingrese un valor numerico")
+	}
+	if valor <= 0 {
+		return fmt.Errorf("El valor ingresado no es valido, ingrese un numero mayor a 0")
+	}
+	return nil
+}
+
 func main() {
 	var cantidad int
-	fmt.Print("Ingrese la cantidad de numeros que desea agregar a la lista: ")
-	fmt.Scan(&cantidad)
+	var basura string
+
+	for {
+		fmt.Print("Ingrese la cantidad de numeros que desea agregar a la lista: ")
+		_, errScan := fmt.Scan(&cantidad)
+
+		if err := validarEntrada(cantidad, errScan); err != nil {
+			fmt.Println("Error:", err)
+			if errScan != nil {
+				fmt.Scanln(&basura)
+			}
+			continue
+		}
+		break
+	}
 
 	nums := make([]int, cantidad)
 	for i := 0; i < cantidad; i++ {
-		fmt.Println("Ingrese el numero", i+1)
-		fmt.Scan(&nums[i])
+		for {
+			fmt.Println("Ingrese el numero", i+1)
+			_, errScan := fmt.Scan(&nums[i])
+
+			if err := validarEntrada(nums[i], errScan); err != nil {
+				fmt.Println("Error:", err)
+				if errScan != nil {
+					fmt.Scanln(&basura)
+				}
+				continue
+			}
+			break
+		}
 	}
 
 	chMax := make(chan int)
